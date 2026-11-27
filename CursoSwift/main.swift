@@ -11,3 +11,11 @@ import Foundation
 holamundo()
 
 ejemploCondicionales()
+
+numero()
+
+numeroProps(int: 40)
+
+let promedio = predionotas(n1: 10,n2: 2,n3: 7,n4: 9)
+
+print("--- Promedio --- \(promedio)")
