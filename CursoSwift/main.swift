@@ -30,3 +30,5 @@ array()
 print("--- Sets --- ")
 sets()
 
+print("--- Diccionarios --- ")
+diccionario()
