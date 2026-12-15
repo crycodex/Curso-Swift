@@ -32,3 +32,12 @@ sets()
 
 print("--- Diccionarios --- ")
 diccionario()
+
+print("--- While --- ")
+cicloWhile()
+
+print("--- For --- ")
+cicloFor()
+
+print("--- Batalla Bonus --- ")
+exeBatalla()
