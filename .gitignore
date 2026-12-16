@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Xcode (datos de usuario)
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+
+# Claude Code (config local)
+.claude/
