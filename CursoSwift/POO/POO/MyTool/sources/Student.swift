@@ -34,8 +34,8 @@ public class Stundent {
             #Edad \(age)
             """
         
-        for subject in subjects {
-            desc += "\n\(subject.subjDesc())"
+        for (subject, note) in zip(subjects, score) {
+            desc += "\n\(subject.subjDesc(note: note))"
         }
         
         desc += """
