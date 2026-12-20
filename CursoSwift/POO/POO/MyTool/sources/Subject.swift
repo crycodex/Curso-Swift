@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Subject{
+public struct Subject: Describable{
     let name: String
     let teacherName: String
     let minimumNote: Double
@@ -35,7 +35,17 @@ public struct Subject{
         }
     }
     
-    public func subjDesc(note: Double) -> String{
+    public func describe() -> String{
+        return """
+            ---
+        Materia: \(name)
+        Profesor: \(teacherName)
+        Nota Paso: \(minimumNote)
+        Nivel: \(level)
+        """
+    }
+    
+    public func describeProp(note: Double) -> String{
         return """
             ---
         Materia: \(name)

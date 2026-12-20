@@ -7,7 +7,7 @@
 
 import Foundation
 
-public class Stundent {
+public class Stundent: Describable {
     let name: String
     let age: Int
     let email: String
@@ -22,7 +22,7 @@ public class Stundent {
         self.score = score
     }
     
-    public func studentDescription()-> String{
+    public func describe()-> String{
         var desc = """
             
             ---
@@ -35,7 +35,7 @@ public class Stundent {
             """
         
         for (subject, note) in zip(subjects, score) {
-            desc += "\n\(subject.subjDesc(note: note))"
+            desc += "\n\(subject.describeProp(note: note))"
         }
         
         desc += """
