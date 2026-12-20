@@ -7,7 +7,7 @@
 
 import Foundation
 
-public class Stundent: Describable {
+public class Student: Describable {
     let name: String
     let age: Int
     let email: String
@@ -22,6 +22,11 @@ public class Stundent: Describable {
         self.score = score
     }
     
+    var average: Double{
+        guard !score.isEmpty else{return 0}
+        return score.reduce(0, + )/Double(score.count)
+    }
+    
     public func describe()-> String{
         var desc = """
             
@@ -31,11 +36,12 @@ public class Stundent: Describable {
             
             #Nombre: \(name)
             #Correo: \(email)
-            #Edad \(age)
+            #Edad: \(age)
+            #Promedio: \(average)
             """
         
         for (subject, note) in zip(subjects, score) {
-            desc += "\n\(subject.describeProp(note: note))"
+            desc += "\n\(subject.describe(note: note))"
         }
         
         desc += """

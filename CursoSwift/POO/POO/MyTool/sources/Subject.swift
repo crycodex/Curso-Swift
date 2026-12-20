@@ -36,22 +36,20 @@ public struct Subject: Describable{
     }
     
     public func describe() -> String{
+        return format(level: level)
+    }
+    
+    public func describe(note: Double) -> String{
+        return format(level: levelStudent(note: note))
+    }
+    
+    private func format(level: SubjectLevel) ->String {
         return """
             ---
         Materia: \(name)
         Profesor: \(teacherName)
         Nota Paso: \(minimumNote)
         Nivel: \(level)
-        """
-    }
-    
-    public func describeProp(note: Double) -> String{
-        return """
-            ---
-        Materia: \(name)
-        Profesor: \(teacherName)
-        Nota Paso: \(minimumNote)
-        Nivel: \(levelStudent(note: note))
         """
     }
 }

@@ -7,7 +7,7 @@
 
 import Foundation
 
-public class AdvanceStudent: Stundent{
+public class AdvanceStudent: Student{
     let extraPoints: Double
     
     public init(
@@ -20,5 +20,9 @@ public class AdvanceStudent: Stundent{
     ) {
         self.extraPoints = extraPoints
         super.init(name: name, age: age, email: email, subjects: subjects, score: score)
+    }
+    
+    public override func describe() -> String {
+        return super.describe() + "\n#PuntosExtra: \(extraPoints)"
     }
 }
