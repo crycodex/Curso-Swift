@@ -13,7 +13,14 @@ public struct Subject: Describable{
     let minimumNote: Double
     let level: SubjectLevel
     
-    public init(name: String, teacherName: String, minimumNote: Double, level: SubjectLevel){
+    public init?(name: String, teacherName: String, minimumNote: Double, level: SubjectLevel){
+        
+        guard !name.trimmingCharacters(in: .whitespaces).isEmpty,
+              !teacherName.trimmingCharacters(in: .whitespaces).isEmpty,
+              (0.0...10.0).contains(minimumNote) else {
+            return nil
+        }
+        
         self.name = name
         self.teacherName = teacherName
         self.minimumNote = minimumNote

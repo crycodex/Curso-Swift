@@ -17,9 +17,12 @@ public class AdvanceStudent: Student{
         subjects: [Subject],
         score: [Double],
         extraPoints: Double
-    ) {
+    )throws {
+        guard extraPoints >= 0 else{
+            throw StudentError.invalidScore
+        }
         self.extraPoints = extraPoints
-        super.init(name: name, age: age, email: email, subjects: subjects, score: score)
+        try super.init(name: name, age: age, email: email, subjects: subjects, score: score)
     }
     
     public override func describe() -> String {
